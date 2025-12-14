@@ -1,0 +1,197 @@
+{
+  "info": {
+    "name": "NutriSight Backend API",
+    "description": "Complete API collection for NutriSight food analysis backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health-check",
+          "host": ["{{base_url}}"],
+          "path": ["health-check"]
+        },
+        "description": "Check server health and service status"
+      }
+    },
+    {
+      "name": "Analyze Product - Simple",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ocr_text\": \"INGREDIENTS: Refined wheat flour (maida), Sugar, Edible vegetable oil (Palm oil), Iodized salt, Raising agents (500, 503), Emulsifier (322 from soy), Milk solids\",\n  \"country\": \"India\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/analyze",
+          "host": ["{{base_url}}"],
+          "path": ["analyze"]
+        },
+        "description": "Analyze a simple product with basic ingredients"
+      }
+    },
+    {
+      "name": "Analyze Product - With Nutrition",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ocr_text\": \"INGREDIENTS: Refined wheat flour (maida), Sugar, Edible vegetable oil (Palm oil), Iodized salt, Raising agents (500, 503), Emulsifier (322 from soy), Milk solids\\n\\nNUTRITION FACTS (per serving 30g):\\nEnergy: 140 kcal\\nTotal Fat: 6.2g\\nSaturated Fat: 3.1g\\nCarbohydrates: 19.5g\\nSugars: 7.8g\\nProtein: 2.1g\\nSodium: 180mg\",\n  \"country\": \"India\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/analyze",
+          "host": ["{{base_url}}"],
+          "path": ["analyze"]
+        },
+        "description": "Analyze product with nutrition facts included"
+      }
+    },
+    {
+      "name": "Analyze Product - Healthy Snack",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ocr_text\": \"INGREDIENTS: Roasted chickpeas (chana), Iodized salt, Spices (cumin, black pepper, chaat masala)\\n\\nNUTRITION FACTS (per 100g):\\nEnergy: 380 kcal\\nProtein: 18g\\nTotal Fat: 6g\\nCarbohydrates: 60g\\nFiber: 12g\\nSodium: 450mg\",\n  \"country\": \"India\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/analyze",
+          "host": ["{{base_url}}"],
+          "path": ["analyze"]
+        },
+        "description": "Analyze a healthier product for comparison"
+      }
+    },
+    {
+      "name": "Get by Barcode - Coca Cola",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/barcode?barcode=5449000000996",
+          "host": ["{{base_url}}"],
+          "path": ["barcode"],
+          "query": [
+            {
+              "key": "barcode",
+              "value": "5449000000996",
+              "description": "Coca-Cola barcode"
+            }
+          ]
+        },
+        "description": "Get product analysis using Coca-Cola barcode"
+      }
+    },
+    {
+      "name": "Get by Barcode - Nutella",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/barcode?barcode=3017620422003",
+          "host": ["{{base_url}}"],
+          "path": ["barcode"],
+          "query": [
+            {
+              "key": "barcode",
+              "value": "3017620422003",
+              "description": "Nutella barcode"
+            }
+          ]
+        },
+        "description": "Get product analysis using Nutella barcode"
+      }
+    },
+    {
+      "name": "Error - Missing OCR Text",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"country\": \"India\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/analyze",
+          "host": ["{{base_url}}"],
+          "path": ["analyze"]
+        },
+        "description": "Test error handling - missing OCR text"
+      }
+    },
+    {
+      "name": "Error - Invalid Barcode",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/barcode?barcode=123",
+          "host": ["{{base_url}}"],
+          "path": ["barcode"],
+          "query": [
+            {
+              "key": "barcode",
+              "value": "123",
+              "description": "Invalid barcode (too short)"
+            }
+          ]
+        },
+        "description": "Test error handling - invalid barcode format"
+      }
+    },
+    {
+      "name": "Error - Product Not Found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/barcode?barcode=99999999999999",
+          "host": ["{{base_url}}"],
+          "path": ["barcode"],
+          "query": [
+            {
+              "key": "barcode",
+              "value": "99999999999999",
+              "description": "Non-existent barcode"
+            }
+          ]
+        },
+        "description": "Test error handling - product not found"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    }
+  ]
+}
